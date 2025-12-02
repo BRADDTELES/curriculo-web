@@ -1,0 +1,898 @@
+:root {
+  --bg: #0f172a;
+  --surface: #0b1220;
+  --card: #0e172a;
+  --muted: #94a3b8;
+  --text: #e2e8f0;
+  --primary: #2563eb;
+  /* azul primário */
+  --accent: #10b981;
+  /* verde accent */
+  --ring: rgba(37, 99, 235, 0.3);
+  --shadow: 0 10px 25px -10px rgba(0, 0, 0, .5);
+  --radius: 14px;
+  --gap: 24px;
+  --print-text: #000000;
+  --print-bg: #ffffff;
+}
+
+/* Print color exact */
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(60% 90% at 10% 10%, rgba(37, 99, 235, .12), transparent 70%),
+    radial-gradient(60% 90% at 90% 20%, rgba(16, 185, 129, .10), transparent 70%),
+    linear-gradient(180deg, #0b1220 0%, #0b1220 100%);
+  background-color: var(--bg);
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: #cbd5ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 88px 0 80px;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin: 0 0 28px;
+  break-after: avoid;
+}
+
+.section {
+  break-inside: avoid;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  background: #fff;
+  color: #000;
+  padding: 8px;
+}
+
+/* Header */
+.site-header {
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.95), rgba(19, 78, 74, 0.7));
+  padding-bottom: 32px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.brand .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, .25);
+}
+
+.nav-links {
+  display: none;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.socials {
+  display: none;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .socials {
+    display: flex;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 20px 8px;
+}
+
+.avatar-wrap {
+  justify-self: center;
+}
+
+.avatar {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .25);
+  box-shadow: var(--shadow);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar .status {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid rgba(255, 255, 255, .9);
+}
+
+.hero-text h1 {
+  font-size: 1.9rem;
+  margin: 0 0 10px;
+  min-height: 2.2rem;
+}
+
+.subtitle {
+  margin: 0 0 10px;
+  color: #e5f2ff;
+}
+
+.quick-info {
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  color: #eef6ff;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .07) inset;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5);
+  background: rgba(255, 255, 255, .1);
+}
+
+.btn.outline {
+  background: transparent;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn.print-btn {
+  border-color: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Fallback quando gap não é respeitado (ex.: impressão) */
+.actions .btn+.btn {
+  margin-left: 10px;
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, .2);
+}
+
+/* Badges */
+.badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.badge.accent {
+  background: rgba(16, 185, 129, .15);
+  border-color: rgba(16, 185, 129, .35);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* Stack grid */
+.stack-grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (min-width: 800px) {
+  .stack-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tech-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.tech {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .03);
+  transition: background .2s ease, border-color .2s ease;
+  position: relative;
+}
+
+.tech:hover {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .2);
+}
+
+.tech .sym {
+  font-weight: 700;
+  text-align: center;
+}
+
+.progress {
+  height: 6px;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 999px;
+  overflow: hidden;
+  grid-column: 1 / -1;
+}
+
+.progress.large {
+  height: 10px;
+}
+
+.progress .bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transform-origin: left;
+}
+
+/* Projects */
+@media (min-width: 900px) {
+  .project-grid {
+    display: grid;              /* garante grid também em telas grandes */
+    grid-template-columns: 1fr 1fr; /* 2 colunas no desktop */
+    row-gap: 48px;              /* espaço vertical entre linhas */
+    column-gap: 32px;           /* espaço horizontal entre colunas */
+  }
+}
+
+.project-header {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  /* gap maior entre logo e conteúdo */
+  align-items: center;
+  margin-bottom: 14px;
+  /* separa header do restante do card */
+}
+
+.project-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  background: transparent;
+  /* remove o fundo branco */
+  border: none;
+  /* remove borda branca */
+  box-shadow: none;
+  /* remove sombra do “cartão” branco */
+  padding: 0;
+  /* sem acolchoamento branco */
+  border-radius: 12px;
+  /* arredonda a própria imagem */
+}
+
+/* Somente tela: leve sombra sem fundo para destacar no tema escuro */
+@media screen {
+  .project-logo {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .25));
+  }
+}
+
+.project-meta {
+  min-width: 0;
+}
+
+.project-title {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  /* afasta badge do título */
+  line-height: 1.35;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .9rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.status-badge.published {
+  background: rgba(16, 185, 129, .15);
+  border-color: rgba(16, 185, 129, .35);
+}
+
+.status-badge.academic {
+  background: rgba(37, 99, 235, .15);
+  border-color: rgba(37, 99, 235, .35);
+}
+
+.project p {
+  margin: 10px 0 0;
+}
+
+/* respiro acima do texto */
+.stack {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.actions .btn+.btn {
+  margin-left: 12px;
+}
+
+/* fallback quando gap falhar (ex.: impressão) */
+/* Badge de status com fallback */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: .85rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.project-title .status-badge {
+  margin-left: 6px;
+}
+
+.status-badge.published {
+  background: rgba(16, 185, 129, .15);
+  border-color: rgba(16, 185, 129, .35);
+}
+
+.status-badge.academic {
+  background: rgba(37, 99, 235, .15);
+  border-color: rgba(37, 99, 235, .35);
+}
+
+.project p {
+  margin: 8px 0 0;
+}
+
+.stack {
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin-left: 12px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), transparent);
+}
+
+.tl-item {
+  position: relative;
+  padding-left: 32px;
+  margin-bottom: 24px;
+}
+
+.tl-dot {
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.tl-content h3 {
+  margin: 0 0 8px;
+}
+
+.tl-content ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.periodo {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Educação */
+.edu-grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (min-width: 900px) {
+  .edu-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.edu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.edu-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.medal {
+  width: 24px;
+  height: 24px;
+}
+
+/* Soft skills */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  margin-top: 40px;
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--gap);
+  padding: 24px 20px;
+}
+
+@media (min-width: 700px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.madeby {
+  padding: 0 20px 24px;
+  color: var(--muted);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+/* Tooltips */
+.tooltip {
+  position: fixed;
+  z-index: 30;
+  background: #111827;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .15);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: .85rem;
+  box-shadow: var(--shadow);
+  max-width: 260px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+/* Print styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  body {
+    color: #000 !important;
+    font-size: 11.5pt;
+    line-height: 1.45;
+  }
+
+  .section + .section { margin-top: 0 !important; }  /* remove “top gap” extra entre seções consecutivas */
+p { orphans: 2; widows: 2; }                       /* evita linhas órfãs/viúvas sem criar buracos grandes */
+
+  /* Header enxuto */
+  .site-header {
+    background: none !important;
+    box-shadow: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  .topbar,
+  .nav-links,
+  .socials,
+  .tooltip {
+    display: none !important;
+  }
+
+  .hero {
+    grid-template-columns: 72px 1fr !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 0 10mm !important;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+  }
+
+  .avatar .status {
+    display: none !important;
+  }
+
+  .hero-text h1 {
+    font-size: 18pt !important;
+    margin: 0 0 4px !important;
+    color: #000 !important;
+  }
+
+  .subtitle {
+    color: #000 !important;
+    margin: 0 0 2mm !important;
+  }
+
+  .quick-info {
+    color: #000 !important;
+    gap: 2px !important;
+  }
+
+  /* Seções e títulos */
+.section {
+  padding: 8mm 0 7mm !important;
+  break-inside: auto !important;        /* permite fluxo natural entre páginas */
+  page-break-inside: auto !important;
+}
+
+.section-title {
+  font-size: 14pt !important;
+  margin: 0 0 3mm !important;
+  border-bottom: 1px solid #000;
+  padding-bottom: 2mm;
+  break-after: auto !important;         /* antes estava "avoid" e causava o espaço em branco */
+}
+
+  /* Cartões minimalistas e sem sombras/gradientes */
+  .card {
+    background: #fff !important;
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+    padding: 6mm !important;
+  }
+
+  .badge,
+  .status-badge,
+  .chip {
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Timeline simples em P&B */
+  .timeline::before {
+    background: #000 !important;
+  }
+
+  .tl-dot {
+    background: #000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Projetos em 1 coluna com respiro consistente */
+  .project-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8mm !important;
+  }
+
+  .project-header {
+    grid-template-columns: 64px 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 4mm !important;
+  }
+
+  .project-logo {
+    width: 64px;
+    height: 64px;
+    padding: 0 !important;
+    background: transparent !important;
+    /* sem fundo na impressão */
+    border: 0 !important;
+    /* sem borda */
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .project-title {
+    gap: 8px !important;
+  }
+
+  .project p {
+    margin-top: 3mm !important;
+  }
+
+  .actions {
+    margin-top: 4mm !important;
+  }
+
+  .btn {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
+    padding: 5px 10px !important;
+    box-shadow: none !important;
+  }
+
+  .btn:hover {
+    transform: none !important;
+  }
+
+  .actions .btn+.btn {
+    margin-left: 8px !important;
+  }
+
+  /* Barras de progresso em P&B */
+  .progress {
+    background: #ddd !important;
+    border: 1px solid #000 !important;
+  }
+
+  .progress .bar {
+    background: #000 !important;
+  }
+
+  /* Evitar quebras feias */
+  .card,
+  .project,
+  .tl-item,
+  .edu-list li,
+  .project-header,
+  .actions {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #stack .stack-grid {
+  /* 2 colunas legíveis em A4 */
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6mm 10mm !important;
+}
+
+#stack .legend {
+  /* legenda compacta e legível */
+  color: #000 !important;
+  font-size: 9.5pt !important;
+  margin: 0 0 3mm !important;
+}
+
+#stack .card {
+  /* remove “card” para ficar enxuto */
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  break-inside: avoid !important;
+}
+
+#stack .card h3 {
+  /* títulos menores, sem excesso de espaço */
+  font-size: 12.5pt !important;
+  margin: 0 0 2.5mm !important;
+  padding: 0 !important;
+}
+
+#stack .tech-list {
+  /* lista mais densa e alinhada */
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.8mm !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#stack .tech {
+  /* linha enxuta, sem fundo/borda e sem barras */
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  grid-template-columns: 12px auto !important;
+  column-gap: 6px !important;
+  align-items: center !important;
+}
+
+#stack .tech .sym {
+  /* símbolo (★ ● ◐ ○) bem alinhado */
+  width: 12px !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+}
+
+#stack .progress,
+#stack .progress .bar {
+  display: none !important; /* remove barras na impressão */
+}
+
+main { display: flex !important; flex-direction: column !important; gap: 0 !important; }
+#perfil      { order: 1; }
+#softskills  { order: 2; }  /* Soft Skills vem logo após Perfil no print */
+#stack       { order: 3; }
+#projetos    { order: 4; }
+#experiencia { order: 5; }
+#formacao    { order: 6; }
+}
